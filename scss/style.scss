@@ -1,0 +1,515 @@
+$primary: black;
+$light: #FFF;
+$gray: #00000099;
+$font: "Open Sans", sans-serif;
+
+@mixin flex-col ($gap) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+}
+@mixin flex-gap ($gap) {
+    display: flex;
+    gap: $gap;
+}
+h1 {
+    font-size: 48px;
+    font-family: $font;
+    @media (max-width: 725px) {
+        font-size: 36px;
+    }
+    @media (max-width: 475px) {
+        font-size: 30px;
+    }
+}
+span {
+    font-weight: bold;
+}
+
+section {
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+section:nth-child(4) {
+    background-color: $primary;
+}
+
+section:nth-child(6) {
+    background-color: $primary;
+}
+
+.normal {
+    font-weight: 400;
+    font-family: $font;
+}
+
+.hero {
+    @include flex-gap(0);
+    position: relative;
+    padding: 0 32px;
+    overflow: hidden;
+    align-items: center;
+    @media (max-width:1275px) {
+        flex-direction: column-reverse;
+    }
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    @media (max-width: 1275px) {
+        padding: 0 40px;
+    }
+    @media (max-width: 725px) {
+        padding: 0 20px;
+    }
+
+}
+
+.header {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 32px;
+    font-family: $font;
+    font-weight: 400;
+    @media (max-width: 480px) {
+        font-size: 36px;
+    }
+     @media (max-width: 360px) {
+        font-size: 30px;
+    }
+}
+.links-wrapper {
+    cursor: pointer;
+}
+.hero-content {
+    position: absolute;
+    @include flex-col(48px);
+    justify-content: end;
+    height: 100%;
+    @media (max-width: 1275px) {
+        position: static;
+        gap: 24px;
+    }
+    @media (max-width: 725px) {
+        gap: 16px;
+    }
+}
+
+.hero-links {
+    @include flex-gap(48px);
+    .hero-icon {
+        width: 64px;
+        height: 64px;
+        // cursor: pointer;
+        @media (max-width: 480px) {
+            width: 48px;
+            height: 48px;
+        }
+    }
+    @media (max-width: 480px) {
+        gap: 16px;
+    }
+}
+
+.hero-description {
+    max-width: 701px;
+    font-size: 24px;
+    font-weight: 400;
+    color: $gray;
+    font-family: $font;
+    @media (max-width: 1275px) {
+        font-size: 20px;
+    }
+    @media (max-width: 725px) {
+        font-size: 16px;
+    }
+}
+
+.hero-image {
+    margin-left: auto;
+    overflow: hidden;
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        @media (max-width: 728px) {
+            width: 648px;
+            height: 493px;
+            margin: 0 auto;
+        }
+        @media (max-width: 480px) {
+            width: 440px;
+            margin: 0 auto;
+        }
+        @media (max-width: 360px) {
+            width: 360px;
+            margin: 0 auto;
+            align-items: center;
+            object-position: center;
+        }
+    }
+    @media (max-width: 1275px) {
+        margin-left: 0;
+    }
+}
+
+.skills-container {
+    @include flex-gap(20px);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.skill-card {
+    height: 180px;
+    width: 186px;
+    padding: 16px;
+    @include flex-col(16px);
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid $primary;
+    transition: 300ms;
+    i {
+        font-size: 48px;
+    }
+    p {
+        font-size: 18px;
+        font-weight: 800;
+    }
+    @media (max-width: 360px) {
+        width: 150px;
+        height: 150px;
+    }
+    
+    @media (hover: hover) {
+         &:hover {
+        background-color: $primary;
+        color: $light;
+        }
+    }
+     @media (hover: none) {
+         &:active {
+        background-color: $primary;
+        color: $light;
+        }
+    }
+    
+}
+.white {
+    color: $light;
+    padding: 100px 0;
+}
+
+.experience-container {
+    @include flex-col(20px);
+    padding: 0 32px;
+    @media (max-width: 1275px) {
+        padding: 0 40px;
+    }
+    @media (max-width: 725px) {
+        padding: 0 20px;
+    }
+
+}
+
+.experience-card {
+    @include flex-col(16px);
+    padding: 24px 16px;
+    border-radius: 8px;
+    border: 1px solid $light;
+    .header-wrapper {
+        @include flex-gap(24px);
+        align-items: center;
+    }
+    .card-header {
+        font-size: 30px;
+        font-family: $font;
+        @media (max-width: 728px) {
+            font-size: 24px;
+        }
+    }
+    .card-description {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.4);
+    }
+    .experience-icon {
+        display: inline;
+        width: 32px;
+        height: 32px;
+    }
+}
+
+.about {
+    @include flex-gap(123px);
+    justify-content: space-between;
+    @media (max-width:1275px) {
+        flex-direction: column;
+        align-items: center;
+    }
+    @media (max-width:480px) {
+       gap: 16px;
+       margin-top: 0;
+    //    padding-top: 48px;
+    }
+    .avatar{
+        @media (max-width: 480px) {
+            width: 440px;
+            height: 420px;
+    
+        }
+        @media (max-width: 360px) {
+            width: 320px;
+            height: 300px;
+    
+        }
+    }
+}
+
+.about-content {
+    .header {
+        text-align: left;
+    }
+    .about-description {
+        @include flex-col(20px);
+        font-size: 16px;
+        line-height: 26px;
+        color: $gray;
+        @media (max-width: 1275px) {
+            position: static;
+        }
+        @media (max-width: 480px) {
+            font-size: 15px;
+        }
+    }
+}
+
+.projects-content {
+    @include flex-col(32px);
+}
+
+.project {
+    @include flex-gap(124px);
+    @media (max-width: 960px) {
+        flex-direction: column;
+        gap: 24px;
+    }
+    .project-image {
+        height: 338px;
+        border-radius: 20px;
+        overflow: hidden;
+        img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    }
+    .project-info {
+        @include flex-col(20px);
+        justify-content: space-between;
+        max-width: 495px;
+        .number {
+            font-size: 48px;
+        }
+        .project-title {
+            font-size: 30px;
+        }
+        .project-description {
+            color: #FFFFFF99;
+        }
+    }
+    .more-btn {
+        display: block;
+        padding: 16px 20px;
+        border-radius: 8px;
+        margin-right: auto;
+    }
+}
+// .white {
+//     color: $light;
+//     padding: 100px 0;
+//     @media (max-width: 1275px) {
+//         padding: 48px 40px;
+//     }
+//     @media (max-width: 725px) {
+//         padding: 32px 20px;
+//     }
+// }
+.project:nth-child(even) {
+    .project-image {
+       order: 1;
+       @media (max-width: 960px) {
+        order: 0;
+       }
+    }
+}
+
+.contacts {
+    flex-shrink: 1;
+    flex-grow: 2;
+    max-width: 598px;
+    h2 {
+        font-size: 48px;
+        line-height: 48px;
+        font-family: $font;
+        @media (max-width: 480px) {
+            font-size: 36px;
+        }
+    }
+    .description {
+        margin: 32px 0;
+        color: $gray;
+        line-height: 24px;
+        @media (max-width:960px) {
+            max-width:880px;
+        }
+    }
+}
+
+.call-me {
+    @include flex-gap(123px);
+    justify-content: space-between;
+    margin-bottom: 0;
+    @media (max-width: 960px) {
+        flex-direction: column-reverse;
+        gap: 24px;
+    }
+   
+}
+.form {
+    margin-bottom: 0;
+    @media (max-width: 960px) {
+        width: 100%;
+    }
+    &_inner {
+        margin-bottom: 20px;
+        width: 495px;
+        @media (max-width: 1280px) {
+                width: 100%;
+            }
+        input {
+            width: 495px;
+            height: 57px;
+            border: 1px solid $gray;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: $gray;
+            padding: 16px 12px;
+            font-family: $font;
+            @media (max-width: 1280px) {
+                width: 100%;
+            }
+        }
+        textarea {
+            width: 495px;
+            height: 200px;
+            border: 1px solid $gray;
+            border-radius: 8px;
+            resize: none;
+            font-size: 18px;
+            color: $gray;
+            padding: 16px 12px ;
+            font-family: $font;
+            @media (max-width: 1280px) {
+                width: 100%;
+            }
+        }
+    }
+}
+.social_medias {
+    width: 100%;
+    height: 64px;
+    justify-content: space-between;
+    @include flex-gap(24px);
+    margin-bottom: 0;
+    @media (max-width: 550px) {
+        flex-direction: column;
+    }
+    .social-btn {
+        width: 143px;
+        height: 64px;
+        border-radius: 8px;
+        background-color: $primary;
+        display: block;
+        padding: 21px 19px;
+        color: $light;
+        font-family: $font;
+        font-weight: 900;
+        font-size: 16px;
+        @media (max-width: 960px) {
+            width: 528px;
+        }
+        @media (max-width: 550px) {
+            width: 100%;
+        }
+    }
+    img {
+        width: 64px;
+        height: 64px;
+        cursor: pointer;
+        @media (max-width: 480px) {
+            width: 48px;
+            height: 48px;
+        }
+    }
+    &_icons {
+        @include flex-gap(24px)
+    }
+}
+.email,
+.phone {
+    font-size: 18px;
+    font-weight: semibold;
+}
+
+.email {
+    margin-bottom: 12px;
+    font-weight: semibold;
+}
+.desktop {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    align-items: center;
+    @media (max-width: 768px ){
+        display: none;
+    }
+}
+.links-wrapper {
+    @include flex-gap(48px)
+
+
+}
+.mobile {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    @media (max-width:768px) {
+        display: flex;
+    }
+}
+.resume-btn {
+    padding: 17px 20px;
+    background-color: $primary;
+    color: $light;
+    border-radius: 8px;
+    i {
+        margin-left: 8px;
+    }
+}
+.burger-btn {
+    font-size: 32px;
+    background-color: transparent;
+}
+footer {
+    background-color: $primary;
+    height: 100px;
+    img {
+        margin-top: 30px;
+    }
+}
